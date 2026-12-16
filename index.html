@@ -259,6 +259,40 @@ body{padding-bottom:72px}
   .mini-table td{border-bottom:0;padding:2px var(--space-3) var(--space-2)}
   .mini-table caption{display:block}
 }
+
+/* ===== 2026-12 上部改善：まとめ直下の導線・安心材料・比較表リンク ===== */
+/* まとめ直下：4社への移動ボタン（スマホでも2列） */
+.yk-jump{margin:var(--space-4) 0 0}
+.yk-jump__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);margin:0;padding:0;list-style:none}
+.yk-summary .yk-jump__list{padding-left:0}
+.yk-summary .yk-jump__list li+li{margin-top:0}
+.yk-jump__btn{display:flex;flex-direction:column;gap:2px;height:100%;min-height:var(--tap-target);padding:var(--space-2) var(--space-3);background:var(--surface);border:2px solid var(--brand);border-radius:var(--radius-md);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-card)}
+.yk-jump__btn:hover{background:var(--brand-tint)}
+.yk-jump__name{font-size:15px;line-height:1.45;font-weight:700;color:var(--brand)}
+.yk-jump__desc{color:var(--ink)}
+.yk-jump__go{margin-top:auto;padding-top:2px;color:var(--brand);font-weight:700}
+/* 安心材料ボックス */
+.yk-reassure{margin:var(--space-4) 0 0;padding:var(--space-3) var(--space-4);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius-sm)}
+.yk-reassure__h{margin:0 0 var(--space-1);font-size:17px;line-height:1.6;font-weight:700}
+.yk-reassure p{margin:0}
+.yk-reassure p+p{margin-top:var(--space-1)}
+@media (min-width:700px){
+  .yk-jump__list{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* 比較表：サービス名リンク・公式リンク・行クリック */
+.yk-table__name{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.yk-table__name::after{content:" ↓";font-size:.85em;text-decoration:none;display:inline-block}
+.yk-table__official{display:inline-block;margin-top:var(--space-1);font-size:13px;line-height:1.6;font-weight:700;color:var(--cta);text-decoration:underline;text-underline-offset:3px}
+.yk-table__official:hover{color:var(--cta-hover)}
+.yk-table tbody tr[data-href]{cursor:pointer}
+@media (hover:hover){
+  .yk-table tbody tr[data-href]:hover td{background:var(--brand-tint)}
+  .yk-table tbody tr.yk-table__pick[data-href]:hover td{background:#ffeab8}
+}
+@media (max-width:699px){
+  .yk-table tbody th .yk-table__name{color:var(--on-brand)}
+  .yk-table tbody th .yk-table__official{display:inline-block;margin-top:var(--space-1);padding:2px var(--space-2);background:var(--surface);color:var(--cta);border-radius:var(--radius-sm);text-decoration:none}
+}
 </style>
 <script src="assets/tracking.js" defer></script>
 </head>
@@ -321,6 +355,19 @@ body{padding-bottom:72px}
         <li>まだ転職すると決めていなくても、<mark class="hl">相談から始められるサービスがあります</mark>。</li>
         <li>1社に絞らず、<mark class="hl">2〜3社に話を聞いてみる</mark>と、条件の違いが見えやすくなります。</li>
       </ul>
+      <nav class="yk-jump" aria-label="4社の紹介へ移動">
+        <ul class="yk-jump__list">
+          <li><a class="yk-jump__btn" href="#service-1"><span class="yk-jump__name">ファルマスタッフ</span><span class="yk-jump__desc caption">はじめての転職・条件を整理したい</span><span class="yk-jump__go caption">→ 詳細を見る</span></a></li>
+          <li><a class="yk-jump__btn" href="#service-2"><span class="yk-jump__name">メディウェル薬剤師</span><span class="yk-jump__desc caption">病院など医療機関を視野に</span><span class="yk-jump__go caption">→ 詳細を見る</span></a></li>
+          <li><a class="yk-jump__btn" href="#service-3"><span class="yk-jump__name">お仕事ラボ</span><span class="yk-jump__desc caption">働き方から考えたい</span><span class="yk-jump__go caption">→ 詳細を見る</span></a></li>
+          <li><a class="yk-jump__btn" href="#service-4"><span class="yk-jump__name">MC-ファーマネット</span><span class="yk-jump__desc caption">勤務地や施設を決めて探したい</span><span class="yk-jump__go caption">→ 詳細を見る</span></a></li>
+        </ul>
+      </nav>
+      <aside class="yk-reassure" aria-labelledby="reassure-h">
+        <h3 class="yk-reassure__h" id="reassure-h">相談だけでも大丈夫です</h3>
+        <p class="body-sm">転職するか決めていなくても、相談から始められるサービスがあります。たとえばファルマスタッフは、相談だけの利用や、応募先を自分で決めることを公式に案内しています。ほかのサービスでも、最初に「情報収集が目的です」「応募は急いでいません」と伝えておくと、進め方を合わせてもらいやすいと思います。</p>
+        <p class="body-sm"><a href="#faq">（詳しくは「登録する前に気になること」へ）</a></p>
+      </aside>
     </section>
     <p class="yk-basis body-sm">このページの見方：各社を「どんな人に合いそうか」「どんな探し方ができるか」「先に確認しておきたいこと」の3点で整理しています。第三者機関の調査や点数評価ではなく、公式サイトの情報と、口コミサイトや比較記事で見かける声をもとに編集部がまとめたものです。薬剤師向け転職サービス全体を比べたものではありません。</p>
   </div>
@@ -352,10 +399,10 @@ body{padding-bottom:72px}
             <tr><th scope="col">サービス</th><th scope="col">合いそうな人</th><th scope="col">雇用形態</th><th scope="col">探し方・相談</th><th scope="col">先に確認したいこと</th></tr>
           </thead>
           <tbody>
-            <tr class="yk-table__pick"><th scope="row">ファルマスタッフ<span class="yk-table__flag caption">掲載順1・まず話を聞くなら</span></th><td data-label="合いそうな人">はじめての転職で、条件を整理したい人</td><td data-label="雇用形態">正社員・パート・派遣</td><td data-label="探し方・相談">条件の相談、応募書類の添削、面接日程の調整</td><td data-label="先に確認したいこと">希望エリアの求人数、面談の方法（対面中心とされる）</td></tr>
-            <tr><th scope="row">メディウェル薬剤師</th><td data-label="合いそうな人">病院など医療機関を視野に入れたい人</td><td data-label="雇用形態">正社員・パート・派遣・契約社員</td><td data-label="探し方・相談">病院求人や医療機関の情報提供、キャリア相談</td><td data-label="先に確認したいこと">希望の施設・エリアに求人があるか</td></tr>
-            <tr><th scope="row">お仕事ラボ</th><td data-label="合いそうな人">働き方から考えたい人</td><td data-label="雇用形態">正社員・パート・派遣</td><td data-label="探し方・相談">都道府県別の求人検索、担当者への相談</td><td data-label="先に確認したいこと">希望エリアの求人数、相談方法（電話・オンラインなど）</td></tr>
-            <tr><th scope="row">MC-ファーマネット</th><td data-label="合いそうな人">勤務地や施設の種類を決めて探したい人</td><td data-label="雇用形態">常勤・パート・派遣</td><td data-label="探し方・相談">都道府県・施設・職種で検索、見学や面接の調整</td><td data-label="先に確認したいこと">担当者の対応、気になる求人の更新状況</td></tr>
+            <tr class="yk-table__pick" data-href="#service-1"><th scope="row"><a class="yk-table__name" href="#service-1">ファルマスタッフ</a><span class="yk-table__flag caption">掲載順1・まず話を聞くなら</span><a class="yk-table__official" href="https://px.a8.net/svt/ejp?a8mat=4BAFPF+711DIA+276A+63OYA" target="_blank" rel="sponsored nofollow noopener" data-cta="compare_table_1">公式サイトを見る</a></th><td data-label="合いそうな人">はじめての転職で、条件を整理したい人</td><td data-label="雇用形態">正社員・パート・派遣</td><td data-label="探し方・相談">条件の相談、応募書類の添削、面接日程の調整</td><td data-label="先に確認したいこと">希望エリアの求人数、面談の方法（対面中心とされる）</td></tr>
+            <tr data-href="#service-2"><th scope="row"><a class="yk-table__name" href="#service-2">メディウェル薬剤師</a><br><a class="yk-table__official" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9Q3142+24CC+ZQ80I" target="_blank" rel="sponsored nofollow noopener" data-cta="compare_table_2">公式サイトを見る</a></th><td data-label="合いそうな人">病院など医療機関を視野に入れたい人</td><td data-label="雇用形態">正社員・パート・派遣・契約社員</td><td data-label="探し方・相談">病院求人や医療機関の情報提供、キャリア相談</td><td data-label="先に確認したいこと">希望の施設・エリアに求人があるか</td></tr>
+            <tr data-href="#service-3"><th scope="row"><a class="yk-table__name" href="#service-3">お仕事ラボ</a><br><a class="yk-table__official" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9RVBXE+3Q6K+62ENM" target="_blank" rel="sponsored nofollow noopener" data-cta="compare_table_3">公式サイトを見る</a></th><td data-label="合いそうな人">働き方から考えたい人</td><td data-label="雇用形態">正社員・パート・派遣</td><td data-label="探し方・相談">都道府県別の求人検索、担当者への相談</td><td data-label="先に確認したいこと">希望エリアの求人数、相談方法（電話・オンラインなど）</td></tr>
+            <tr data-href="#service-4"><th scope="row"><a class="yk-table__name" href="#service-4">MC-ファーマネット</a><br><a class="yk-table__official" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9U92CI+28MI+BYT9E" target="_blank" rel="sponsored nofollow noopener" data-cta="compare_table_4">公式サイトを見る</a></th><td data-label="合いそうな人">勤務地や施設の種類を決めて探したい人</td><td data-label="雇用形態">常勤・パート・派遣</td><td data-label="探し方・相談">都道府県・施設・職種で検索、見学や面接の調整</td><td data-label="先に確認したいこと">担当者の対応、気になる求人の更新状況</td></tr>
           </tbody>
         </table>
       </div>
@@ -718,6 +765,21 @@ body{padding-bottom:72px}
 </div>
 <script>
 (function(){function o(){var e=location.hash&&document.querySelector(location.hash);if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}}window.addEventListener('hashchange',o);o()})();
+</script>
+<script>
+/* 比較表：行のどこを押しても各社の詳細へ（行内のリンクのクリックはそのまま通す） */
+(function(){
+  var rows=document.querySelectorAll('.yk-table tbody tr[data-href]');
+  Array.prototype.forEach.call(rows,function(tr){
+    tr.addEventListener('click',function(e){
+      if(e.target.closest&&e.target.closest('a'))return;
+      var sel=window.getSelection&&String(window.getSelection());
+      if(sel)return;
+      var h=tr.getAttribute('data-href');
+      if(h&&document.querySelector(h))location.hash=h;
+    });
+  });
+})();
 </script>
 </body>
 </html>
