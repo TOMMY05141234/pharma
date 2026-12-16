@@ -293,6 +293,42 @@ body{padding-bottom:72px}
   .yk-table tbody th .yk-table__name{color:var(--on-brand)}
   .yk-table tbody th .yk-table__official{display:inline-block;margin-top:var(--space-1);padding:2px var(--space-2);background:var(--surface);color:var(--cta);border-radius:var(--radius-sm);text-decoration:none}
 }
+
+/* ===== 2026-12 利用者の声カード・条件から探すカード ===== */
+.yk-voice{margin:0 var(--space-4) var(--space-6);padding:var(--space-4) 0 0;border-top:1px solid var(--line)}
+.yk-voice__h{margin:0 0 var(--space-3);font-size:17px;line-height:1.6;font-weight:700}
+.yk-voice__list{display:flex;gap:var(--space-3);margin:0;padding:0 0 var(--space-2);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.yk-voice__card{flex:0 0 85%;scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3) var(--space-4);background:var(--surface-sunken);border:1px solid var(--line);border-radius:var(--radius-md)}
+.yk-voice__card--concern{background:#eef2fb;border-color:#c3cfee}
+.yk-voice__tag{align-self:flex-start;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--merit);color:var(--on-status);font-weight:700}
+.yk-voice__tag--concern{background:var(--demerit)}
+.yk-voice__q{margin:0}
+.yk-voice__q p{margin:0}
+.yk-voice__ex{color:var(--ink-muted);white-space:nowrap}
+.yk-voice__who{margin:auto 0 0;color:var(--ink-muted)}
+.yk-voice__src{margin:var(--space-2) 0 0;color:var(--ink-muted)}
+@media (min-width:700px){
+  .yk-voice{margin:0 var(--space-6) var(--space-6)}
+  .yk-voice__list{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));overflow:visible}
+}
+.yk-cond{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.yk-cond__card{display:flex;flex-direction:column;padding:var(--space-4);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-card)}
+.yk-cond__chips{display:flex;gap:var(--space-1);flex-wrap:wrap;margin-bottom:var(--space-2)}
+.yk-cond__chip{padding:0 var(--space-2);border:1px solid var(--brand);border-radius:var(--radius-pill);color:var(--brand);font-weight:700}
+.yk-cond__title{margin:0 0 var(--space-2);font-size:19px;line-height:1.5;font-weight:700}
+.yk-cond__card p{margin:0 0 var(--space-2)}
+.yk-cond__check a{font-weight:700}
+.yk-cond__label{margin:var(--space-2) 0 var(--space-1)!important;color:var(--ink-muted);font-weight:700}
+.yk-cond__svcs{margin:0 0 var(--space-3);padding:0;list-style:none}
+.yk-cond__svcs li+li{margin-top:var(--space-1)}
+.yk-cond__svcs a{font-weight:700}
+.yk-cond__svcs a::after{content:" ↓";font-size:.85em}
+.yk-cond__svcs .caption{font-weight:400;color:var(--ink-muted)}
+.yk-cond__official{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:var(--tap-target);padding:var(--space-2) var(--space-4);border:2px solid var(--cta);border-radius:var(--radius-md);color:var(--cta);background:var(--surface);text-decoration:none;font-size:16px}
+.yk-cond__official:hover{background:#fff4ee}
+.yk-cond__card .yk-btn-note{margin:var(--space-1) 0 0}
+@media (min-width:700px){.yk-cond{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.yk-cond{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script src="assets/tracking.js" defer></script>
 </head>
@@ -313,6 +349,7 @@ body{padding-bottom:72px}
       <a href="#chooser">状況から探す</a>
       <a href="#compare">比較表</a>
       <a href="#services">4つのサービス</a>
+      <a href="#conditions">条件から探す</a>
       <a href="#guide">選ぶときのポイント</a>
       <a href="#faq">よくある質問</a>
     </nav>
@@ -458,6 +495,15 @@ body{padding-bottom:72px}
               </section>
             </div>
           </div>
+          <section class="yk-voice" aria-labelledby="v1-h">
+            <h4 class="yk-voice__h" id="v1-h">ファルマスタッフの利用者の声</h4>
+            <ul class="yk-voice__list">
+              <li class="yk-voice__card"><span class="yk-voice__tag caption">良かった点</span><blockquote class="yk-voice__q body-sm"><p>「こんなこと聞いても良いのかなというようなことも、丁寧に対応していただきありがたかったです。面接の同行も心強かったです。」</p></blockquote><p class="yk-voice__who caption">40代 女性</p></li>
+              <li class="yk-voice__card"><span class="yk-voice__tag caption">良かった点</span><blockquote class="yk-voice__q body-sm"><p>「対応の素早さ、丁寧さ、また担当者の人柄がとても良く、良い転職に結びつきました。」<span class="yk-voice__ex caption">（一部抜粋）</span></p></blockquote><p class="yk-voice__who caption">40代 女性</p></li>
+              <li class="yk-voice__card yk-voice__card--concern"><span class="yk-voice__tag yk-voice__tag--concern caption">気になる点</span><blockquote class="yk-voice__q body-sm"><p>「対応自体は良かったのですが、面接前に聞いていた人間関係の情報は実態と異なっていたので、今後はそういった面も正確に把握いただけると良いと思います。」</p></blockquote><p class="yk-voice__who caption">40代 女性</p></li>
+            </ul>
+            <p class="yk-voice__src caption">出典：<a href="https://www.38-8931.com/reviews/" target="_blank" rel="noopener">ファルマスタッフ公式サイト「ファルマスタッフの口コミ」</a>から引用（2026年12月17日確認）。掲載元で一部抜粋・編集されています。個人の感想です。</p>
+          </section>
           <div class="yk-rank__cta">
             <a class="yk-btn yk-btn--primary label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAFPF+711DIA+276A+63OYA" target="_blank" rel="sponsored nofollow noopener">ファルマスタッフを見る</a>
             <p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
@@ -505,6 +551,14 @@ body{padding-bottom:72px}
               </section>
             </div>
           </div>
+          <section class="yk-voice" aria-labelledby="v2-h">
+            <h4 class="yk-voice__h" id="v2-h">メディウェル薬剤師の利用者の声</h4>
+            <ul class="yk-voice__list">
+              <li class="yk-voice__card"><span class="yk-voice__tag caption">良かった点</span><blockquote class="yk-voice__q body-sm"><p>「コンサルタントの方に2時間もキャリア相談に乗っていただき、自分の適性や希望を考慮して面接先を決めることができました。」</p></blockquote><p class="yk-voice__who caption">30代 男性・北海道在住（正社員・医療機関）</p></li>
+              <li class="yk-voice__card"><span class="yk-voice__tag caption">良かった点</span><blockquote class="yk-voice__q body-sm"><p>「対応がスピーディーであり、薬局の情報がどの紹介会社よりも詳しかったので、安心して面接に臨むことができました。」</p></blockquote><p class="yk-voice__who caption">30代 女性・東京都在住（正社員・調剤薬局）</p></li>
+            </ul>
+            <p class="yk-voice__src caption">出典：<a href="https://www.ph-10.com/reviews/" target="_blank" rel="noopener">メディウェル薬剤師（メディヤク）公式サイト「皆さまの声」</a>から引用（2026年12月17日確認）。個人の感想です。</p>
+          </section>
           <div class="yk-rank__cta">
             <a class="yk-btn yk-btn--secondary label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9Q3142+24CC+ZQ80I" target="_blank" rel="sponsored nofollow noopener">メディウェル薬剤師を見る</a>
             <p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
@@ -551,6 +605,15 @@ body{padding-bottom:72px}
               </section>
             </div>
           </div>
+          <section class="yk-voice" aria-labelledby="v3-h">
+            <h4 class="yk-voice__h" id="v3-h">お仕事ラボの利用者の声</h4>
+            <ul class="yk-voice__list">
+              <li class="yk-voice__card"><span class="yk-voice__tag caption">良かった点</span><blockquote class="yk-voice__q body-sm"><p>「年齢が50歳を過ぎていて心配でしたが、いろいろ考慮されて紹介いただいたので転職して良かったと思っています。」</p></blockquote><p class="yk-voice__who caption">50代 女性（病院・パート）</p></li>
+              <li class="yk-voice__card"><span class="yk-voice__tag caption">良かった点</span><blockquote class="yk-voice__q body-sm"><p>「不安なことや疑問点、履歴書の書き方や面接時対策など分かりやすく的確に教えて頂けたので安心して進める事ができました。」</p></blockquote><p class="yk-voice__who caption">40代 女性（調剤薬局・パート）</p></li>
+              <li class="yk-voice__card"><span class="yk-voice__tag caption">良かった点</span><blockquote class="yk-voice__q body-sm"><p>「現在の薬局業界の状況と私自身の状況を照らし合わせて、転職をしない事も選択肢の一つと提案して頂いた時は、本当に私のことを考えてくれていると実感しました。」<span class="yk-voice__ex caption">（一部抜粋）</span></p></blockquote><p class="yk-voice__who caption">40代 男性（調剤薬局・正社員）</p></li>
+            </ul>
+            <p class="yk-voice__src caption">出典：<a href="https://www.oshigoto-lab.com/merit" target="_blank" rel="noopener">お仕事ラボ公式サイト「お仕事ラボの特長」利用者の声</a>から引用（2026年12月17日確認）。個人の感想です。</p>
+          </section>
           <div class="yk-rank__cta">
             <a class="yk-btn yk-btn--secondary label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9RVBXE+3Q6K+62ENM" target="_blank" rel="sponsored nofollow noopener">お仕事ラボを見る</a>
             <p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
@@ -598,6 +661,14 @@ body{padding-bottom:72px}
               </section>
             </div>
           </div>
+          <section class="yk-voice" aria-labelledby="v4-h">
+            <h4 class="yk-voice__h" id="v4-h">MC-ファーマネットの利用者の声</h4>
+            <ul class="yk-voice__list">
+              <li class="yk-voice__card"><span class="yk-voice__tag caption">よく見かける声</span><p class="yk-voice__q yk-voice__q--sum body-sm">面接のセッティングや履歴書づくりなど、事務的な段取りを任せられて助かったという声があります。派遣や単発の仕事を紹介してもらえた、すぐに転職しない段階でも求人情報を受け取れた、という投稿も見られます。</p><p class="yk-voice__who caption">口コミサイトの投稿をもとにした編集部の要約</p></li>
+              <li class="yk-voice__card yk-voice__card--concern"><span class="yk-voice__tag yk-voice__tag--concern caption">気になる声</span><p class="yk-voice__q yk-voice__q--sum body-sm">地域によって担当者が変わり、折り返しの連絡が約束どおりに来なかったという投稿があります。連絡の方法やタイミングは、最初に希望を伝えておくと安心です。</p><p class="yk-voice__who caption">口コミサイトの投稿をもとにした編集部の要約</p></li>
+            </ul>
+            <p class="yk-voice__src caption">公式サイトに利用者の声が見当たらなかったため（2026年12月17日時点）、<a href="https://minhyo.jp/mc-pharma" target="_blank" rel="noopener nofollow">みん評｜MC-ファーマネット</a>の投稿（6件・2018年の投稿を含む）を編集部がまとめました。件数が少なく、個人の感想です。</p>
+          </section>
           <div class="yk-rank__cta">
             <a class="yk-btn yk-btn--secondary label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9U92CI+28MI+BYT9E" target="_blank" rel="sponsored nofollow noopener">MC-ファーマネットを見る</a>
             <p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
@@ -605,6 +676,61 @@ body{padding-bottom:72px}
           <img class="pixel" src="https://www10.a8.net/0.gif?a8mat=4BAGHG+9U92CI+28MI+BYT9E" width="1" height="1" alt="">
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- 条件から探す -->
+  <section class="section tinted" id="conditions" aria-labelledby="conditions-h">
+    <div class="wrap">
+      <h2 class="h2" id="conditions-h">年収・地域・働き方から探す</h2>
+      <p class="body lead measure">よくある希望条件ごとに、先に確認したいことと、相談しやすそうなサービスをまとめました。個別の求人を紹介するものではありません。求人の有無や条件は時期や地域で変わるので、各社に最新の状況を確認してください。</p>
+      <div class="yk-cond">
+        <article class="yk-cond__card">
+          <div class="yk-cond__chips"><span class="yk-cond__chip caption">年収</span></div>
+          <h3 class="yk-cond__title">年収を上げたい</h3>
+          <p class="body-sm">提示額だけでなく、基本給・手当・賞与の内訳や、残業代の扱いまで聞いておくと比べやすくなります。</p>
+          <p class="yk-cond__check caption"><a href="#guide-salary">年収の見方を読む</a></p>
+          <p class="yk-cond__label caption">相談しやすそうなサービス</p>
+          <ul class="yk-cond__svcs body-sm"><li><a href="#service-1">ファルマスタッフ<span class="caption">（条件の相談・交渉）</span></a></li><li><a href="#service-2">メディウェル薬剤師<span class="caption">（医療機関の情報）</span></a></li></ul>
+          <a class="yk-cond__official label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAFPF+711DIA+276A+63OYA" target="_blank" rel="sponsored nofollow noopener" data-cta="cond_salary">ファルマスタッフの公式サイトを見る</a><p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
+        </article>
+        <article class="yk-cond__card">
+          <div class="yk-cond__chips"><span class="yk-cond__chip caption">職場</span></div>
+          <h3 class="yk-cond__title">病院・医療機関で働きたい</h3>
+          <p class="body-sm">病院は施設の規模や診療科で働き方が変わります。当直の有無や病棟業務の範囲も確認しておきたいところです。</p>
+          <p class="yk-cond__check caption"><a href="#compare">4社の比較表を見る</a></p>
+          <p class="yk-cond__label caption">相談しやすそうなサービス</p>
+          <ul class="yk-cond__svcs body-sm"><li><a href="#service-2">メディウェル薬剤師<span class="caption">（病院求人や医療機関の情報提供）</span></a></li></ul>
+          <a class="yk-cond__official label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9Q3142+24CC+ZQ80I" target="_blank" rel="sponsored nofollow noopener" data-cta="cond_hospital">メディウェル薬剤師の公式サイトを見る</a><p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
+        </article>
+        <article class="yk-cond__card">
+          <div class="yk-cond__chips"><span class="yk-cond__chip caption">地域</span></div>
+          <h3 class="yk-cond__title">地元・地方で探したい</h3>
+          <p class="body-sm">地域によって求人数はかなり違います。希望エリアの求人があるか、電話やオンラインで相談できるかを最初に聞いてみてください。</p>
+          <p class="yk-cond__check caption"><a href="#faq-area">地方で使えるかを確認する</a></p>
+          <p class="yk-cond__label caption">相談しやすそうなサービス</p>
+          <ul class="yk-cond__svcs body-sm"><li><a href="#service-3">お仕事ラボ<span class="caption">（都道府県別の求人検索）</span></a></li><li><a href="#service-4">MC-ファーマネット<span class="caption">（都道府県・施設で検索）</span></a></li></ul>
+          <a class="yk-cond__official label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9RVBXE+3Q6K+62ENM" target="_blank" rel="sponsored nofollow noopener" data-cta="cond_area">お仕事ラボの公式サイトを見る</a><p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
+        </article>
+        <article class="yk-cond__card">
+          <div class="yk-cond__chips"><span class="yk-cond__chip caption">働き方</span></div>
+          <h3 class="yk-cond__title">パート・派遣も考えたい</h3>
+          <p class="body-sm">勤務日数や時間を先に決めておくと、正社員以外の選択肢も比べやすくなります。</p>
+          <p class="yk-cond__check caption"><a href="#compare">比較表で雇用形態を見る</a></p>
+          <p class="yk-cond__label caption">相談しやすそうなサービス</p>
+          <ul class="yk-cond__svcs body-sm"><li><a href="#service-3">お仕事ラボ<span class="caption">（働き方から考えたい人向け）</span></a></li><li><a href="#service-1">ファルマスタッフ<span class="caption">（正社員・パート・派遣）</span></a></li></ul>
+          <a class="yk-cond__official label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9RVBXE+3Q6K+62ENM" target="_blank" rel="sponsored nofollow noopener" data-cta="cond_parttime">お仕事ラボの公式サイトを見る</a><p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
+        </article>
+        <article class="yk-cond__card">
+          <div class="yk-cond__chips"><span class="yk-cond__chip caption">地域</span><span class="yk-cond__chip caption">職場</span></div>
+          <h3 class="yk-cond__title">勤務地や施設を決めて探したい</h3>
+          <p class="body-sm">通勤時間や施設の種類が決まっていれば、条件で絞り込んでから相談すると話が早く進みます。</p>
+          <p class="yk-cond__check caption"><a href="#guide">通勤と配属の確認ポイントを読む</a></p>
+          <p class="yk-cond__label caption">相談しやすそうなサービス</p>
+          <ul class="yk-cond__svcs body-sm"><li><a href="#service-4">MC-ファーマネット<span class="caption">（都道府県・施設・職種で検索）</span></a></li><li><a href="#service-1">ファルマスタッフ<span class="caption">（条件の整理から相談）</span></a></li></ul>
+          <a class="yk-cond__official label-cta" href="https://px.a8.net/svt/ejp?a8mat=4BAGHG+9U92CI+28MI+BYT9E" target="_blank" rel="sponsored nofollow noopener" data-cta="cond_facility">MC-ファーマネットの公式サイトを見る</a><p class="yk-btn-note caption">公式サイトへ移動します（広告リンク）</p>
+        </article>
       </div>
     </div>
   </section>
