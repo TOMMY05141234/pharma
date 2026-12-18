@@ -10,16 +10,18 @@
       pharmastaff: "w88kCPjQtbgdEL6e9sxD", // ファルマスタッフ_click_比較LP（ID 7902947448）
       mediwell: "0XrLCOKYtbgdEL6e9sxD",    // メディウェル薬剤師_click_比較LP（ID 7902940258）
       oshigoto: "CMWOCN_StbgdEL6e9sxD",    // お仕事ラボ_click_比較LP（ID 7902947679）
-      mc: "khZMCIDTtbgdEL6e9sxD"           // MC-ファーマネット_click_比較LP（ID 7902947712）
+      mc: "khZMCIDTtbgdEL6e9sxD",          // MC-ファーマネット_click_比較LP（ID 7902947712）
+      pharmacareer: ""                     // ファーマキャリア（アクセストレード）。Google広告でコンバージョンを作ったらラベルを入れる
     }
   };
 
-  // A8リンクの a8mat の先頭部分で、広告主を判別する
+  // A8リンクの a8mat の先頭部分（アクセストレードは rk）で、広告主を判別する
   var ADVERTISERS = [
     { key: "pharmastaff", match: "a8mat=4BAFPF+711DIA" },
     { key: "mediwell",    match: "a8mat=4BAGHG+9Q3142" },
     { key: "oshigoto",    match: "a8mat=4BAGHG+9RVBXE" },
-    { key: "mc",          match: "a8mat=4BAGHG+9U92CI" }
+    { key: "mc",          match: "a8mat=4BAGHG+9U92CI" },
+    { key: "pharmacareer", match: "rk=0100q2hy00p5l3" }
   ];
 
   window.dataLayer = window.dataLayer || [];
@@ -53,7 +55,7 @@
   }
 
   function onClick(e) {
-    var a = e.target.closest ? e.target.closest('a[href*="px.a8.net"]') : null;
+    var a = e.target.closest ? e.target.closest('a[href*="px.a8.net"],a[href*="h.accesstrade.net"]') : null;
     if (!a) return;
     var key = advertiserOf(a.href);
     if (!key) return;

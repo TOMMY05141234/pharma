@@ -34,7 +34,7 @@
   document.addEventListener(
     'click',
     function (event) {
-      var link = event.target.closest && event.target.closest('a[href*="' + AFFILIATE_HOST + '"]');
+      var link = event.target.closest && event.target.closest('a[href*="' + AFFILIATE_HOST + '"],a[href*="h.accesstrade.net"]');
       if (!link) return;
 
       var position = link.getAttribute('data-cta') || 'unknown';
@@ -49,7 +49,7 @@
       gtagSafe('event', 'affiliate_click', {
         cta_position: position,
         link_url: link.href,
-        advertiser: 'pharmastaff'
+        advertiser: link.href.indexOf('accesstrade') !== -1 ? 'pharmacareer' : 'pharmastaff'
       });
     },
     true
