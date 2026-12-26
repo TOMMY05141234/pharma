@@ -12,8 +12,17 @@
       oshigoto: "CMWOCN_StbgdEL6e9sxD",    // お仕事ラボ_click_比較LP（ID 7902947679）
       mc: "khZMCIDTtbgdEL6e9sxD",          // MC-ファーマネット_click_比較LP（ID 7902947712）
       pharmacareer: ""                     // ファーマキャリア（アクセストレード）。Google広告でコンバージョンを作ったらラベルを入れる
+    },
+    // 広告用LP（/lp/<slug>/）ごとのコンバージョンラベル。<body data-lp="slug"> のページでは、
+    // 広告主ラベルの代わりにこちらを送る（どのLP経由のクリックかをGoogle広告上で分けるため）
+    lpLabels: {
+      kyujitsu: "",      // LP_休み条件_ファルマ_click
+      mayoi: "",         // LP_迷い相談_ファルマ_click
+      shindan: "",       // LP_診断比較_click
+      hatarakikata: ""   // LP_働き方比較_click
     }
   };
+  var LP = (document.body && document.body.getAttribute("data-lp")) || "";
 
   // A8リンクの a8mat の先頭部分（アクセストレードは rk）で、広告主を判別する
   var ADVERTISERS = [
@@ -61,11 +70,14 @@
     if (!key) return;
     var place = a.getAttribute("data-cta") || (a.closest(".yk-rank__banner") ? "banner" : (a.closest(".closing") ? "closing" : "card"));
     if (window.clarity) { window.clarity("set", "affiliate_click", key); window.clarity("event", "click_" + key); }
-    if (CONFIG.awId && CONFIG.labels[key]) {
-      gtag("event", "conversion", { send_to: CONFIG.awId + "/" + CONFIG.labels[key], event_callback: function () {} });
+    var lp = LP || (document.body && document.body.getAttribute("data-lp")) || "";
+    var label = lp ? CONFIG.lpLabels[lp] : CONFIG.labels[key];
+    if (CONFIG.awId && label) {
+      gtag("event", "conversion", { send_to: CONFIG.awId + "/" + label, event_callback: function () {} });
     }
-    if (CONFIG.ga4Id) gtag("event", "affiliate_click", { advertiser: key, cta_position: place, link_url: a.href });
-    window.dataLayer.push({ event: "affiliate_click", advertiser: key, placement: place });
+    if (window.clarity && lp) window.clarity("set", "lp", lp);
+    if (CONFIG.ga4Id) gtag("event", "affiliate_click", { advertiser: key, cta_position: place, link_url: a.href, lp_name: lp || location.pathname });
+    window.dataLayer.push({ event: "affiliate_click", advertiser: key, placement: place, lp: lp });
   }
 
   document.addEventListener("click", onClick, true);

@@ -10,3 +10,4 @@ wrangler.jsonc
 .wrangler
 .wrangler/**
 .DS_Store
+lp/_src/

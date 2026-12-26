@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3問で分かる｜あなたに合う薬剤師の転職サイト</title><meta name="robots" content="noindex"><!-- 想定KW: 薬剤師 転職サイト どこがいい / 薬剤師 転職サイト 選び方 --><link rel="stylesheet" href="lab.css"></head><body>
+<div class="pr">本ページはプロモーション（アフィリエイト広告）を含みます。掲載5社はすべて広告提携先です</div><header class="site">薬剤師キャリア相談室</header><main>
+<section class="fv"><span class="kicker">タップ3回・30秒</span>
+<h1>薬剤師の転職サイトは、「働き方」で選ぶと迷いません。</h1>
+<p class="lead">5社とも薬剤師向けですが、<span class="mk">得意な働き方と職場はけっこう違います。</span>3つの質問に答えると、合いそうな順に3社を出します。</p></section>
+<div id="quiz"></div><div id="res"></div>
+<h2>なぜ「働き方」から選ぶのか</h2>
+<p>パートや派遣は、扱う求人の量がサービスごとに大きく違います。正社員の求人なら年収交渉の力が、病院なら医療機関とのつながりが効きます。<b>最初に働き方を決めると、相談先は2〜3社に絞れます。</b></p>
+<div class="box"><p>1社に決めきれないときは、診断の上位2社に登録して、紹介される求人を見比べるのがおすすめです。どちらも無料です。</p></div></main><footer>掲載順・診断結果は、各社の公式案内（2026年11月確認）をもとに編集部が決めたもので、第三者の評価ではありません。広告提携が掲載に関係します。求人の有無や条件は地域・時期で変わります。運営：薬キャリマン編集部</footer>
+<script src="svc.js"></script><script>{
+const Q=[{k:'type',t:'希望の働き方は？',o:['正社員','パート','派遣','まだ決めていない']},
+{k:'want',t:'いちばん大事にしたいのは？',o:['年収','休み','通勤','病院で働きたい']},
+{k:'when',t:'転職の時期は？',o:['3か月以内','半年くらい先','迷っている','未定']}];
+const A={};let i=0;const qz=document.getElementById('quiz'),rs=document.getElementById('res');
+const map={'まだ決めていない':'迷い','病院で働きたい':'病院','3か月以内':'急ぎ','迷っている':'迷い'};
+function ask(){const q=Q[i];qz.innerHTML=`<div class="q"><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><span class="n">質問 ${i+1} / ${Q.length}</span><h3>${q.t}</h3><div class="opts">${q.o.map(o=>`<button type="button" aria-pressed="${A[q.k]===o}">${o}</button>`).join('')}</div>${i?'<button type="button" class="back">← 前の質問</button>':''}</div>`;
+qz.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{A[q.k]=b.textContent;i++;i<Q.length?ask():show()});
+const bk=qz.querySelector('.back');if(bk)bk.onclick=()=>{i--;ask()};}
+function show(){const keys=Object.values(A).map(v=>map[v]||v);
+const sc=SVC.map(s=>({s,p:keys.reduce((a,k)=>a+(s.w[k]||0),0)})).sort((a,b)=>b.p-a.p).slice(0,3);
+const why=s=>{const t=A.type,w=A.want;if(w==='病院で働きたい'&&s.id==='mediwel')return'医療機関の求人に強いので、病院希望ならまず候補に';if(w==='年収'&&s.id==='pc')return'職場に条件を相談してから提案する仕組みで、年収の希望を通しやすい';if((t==='パート'||t==='派遣')&&s.id==='labo')return t+'も含めて、働き方から相談できる';if(w==='通勤'&&s.id==='mc')return'都道府県・施設から絞れるので、通える範囲で探しやすい';if(s.id==='farma')return(t==='まだ決めていない'?'正社員・パート・派遣を同じ担当者に並べて見せてもらえる':'求人の量が多く、'+t+'の求人も探しやすい');return s.r};
+qz.innerHTML=`<div class="q"><span class="n">診断結果</span><h3>「${esc(A.type)}・${esc(A.want)}・${esc(A.when)}」のあなたに合いそうな3社</h3><button type="button" class="back" id="redo">もう一度診断する</button></div>`;
+rs.innerHTML=sc.map((x,n)=>card(x.s,n+1,why(x.s))).join('')+(A.when==='3か月以内'?'<div class="box"><p>3か月以内に動くなら、登録時に「○月までに入職したい」と伝えると、紹介が早くなりやすいです。</p></div>':'');
+document.getElementById('redo').onclick=()=>{i=0;rs.innerHTML='';ask()};rs.scrollIntoView({behavior:'smooth',block:'start'});}
+ask();}</script></body></html>

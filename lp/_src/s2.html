@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>パート・正社員・派遣で選ぶ｜薬剤師の転職サイト比較</title><meta name="robots" content="noindex"><!-- 想定KW: 薬剤師 パート 求人 サイト / 薬剤師 派遣 サイト --><link rel="stylesheet" href="lab.css"></head><body>
+<div class="pr">本ページはプロモーション（アフィリエイト広告）を含みます。掲載5社はすべて広告提携先です</div><header class="site">薬剤師キャリア相談室</header><main>
+<section class="fv"><span class="kicker">働き方別に、相談先を比べる</span>
+<h1>パートと派遣と正社員。強い転職サイトは、それぞれ違います。</h1>
+<p class="lead">同じ「薬剤師の転職サイト」でも、<span class="mk">パートの求人が多いところ、年収交渉が得意なところ</span>があります。働き方を選ぶと、その働き方で使いやすい順に並び替わります。</p></section>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="false">パート</button><button role="tab" aria-selected="true">正社員</button><button role="tab" aria-selected="false">派遣</button></div>
+<p id="lead" class="box"></p>
+<p style="margin:8px 0 0;font-size:14px;font-weight:700">職場で絞り込む（複数OK）</p>
+<div class="chips" id="chips"></div>
+<p id="count" style="font-size:14px;color:var(--sub)"></p>
+<div id="list"></div>
+<h2>働き方を選ぶときの注意</h2>
+<ul class="chk"><li>パートは「扶養内」かどうかで、探す時給と日数が変わります。最初に伝えておきましょう</li>
+<li>派遣は時給が高めですが、賞与・退職金がないことが多いです。年収で比べるなら賞与まで足して比べてください</li>
+<li>正社員は「転勤なし」「応援なし」が本当か、求人票の外で確認が必要です</li></ul></main><footer>掲載順・診断結果は、各社の公式案内（2026年11月確認）をもとに編集部が決めたもので、第三者の評価ではありません。広告提携が掲載に関係します。求人の有無や条件は地域・時期で変わります。運営：薬キャリマン編集部</footer>
+<script src="svc.js"></script><script>{
+const LEAD={パート:'扶養内・週3日など、日数と時間を細かく決めたい人向け。パート求人を扱う量と、曜日の相談のしやすさで並べています。',
+正社員:'年収・休日・将来の役職まで考えたい人向け。条件交渉の仕組みと、求人の量で並べています。',
+派遣:'時給を上げたい・期間を区切って働きたい人向け。派遣を扱っているかと、働き方の幅で並べています。'};
+const P=['調剤薬局','病院','ドラッグストア','企業'];let T='正社員';const sel=new Set();
+const tabs=document.querySelectorAll('[role=tab]'),ch=document.getElementById('chips');
+ch.innerHTML=P.map(p=>`<button type="button" aria-pressed="false">${p}</button>`).join('');
+tabs.forEach(b=>b.onclick=()=>{T=b.textContent;tabs.forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
+ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=b.textContent;sel.has(p)?sel.delete(p):sel.add(p);b.setAttribute('aria-pressed',sel.has(p));draw()});
+function draw(){document.getElementById('lead').textContent=LEAD[T];
+const L=SVC.filter(s=>s.types.includes(T)&&[...sel].every(p=>s.places.includes(p))).sort((a,b)=>b.w[T]-a.w[T]);
+document.getElementById('count').textContent=`${T}${sel.size?'・'+[...sel].join('・'):''}で ${L.length}社 が当てはまります`;
+document.getElementById('list').innerHTML=L.length?L.map((s,n)=>card(s,n+1,'')).join(''):'<div class="box"><p>この組み合わせに合うサービスがありません。職場の絞り込みを1つ外してみてください。企業求人も相談したいなら、ファルマスタッフが扱っています。</p></div>';}
+draw();}</script></body></html>

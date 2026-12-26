@@ -53,3 +53,11 @@
   Cache-Control: public, max-age=0, must-revalidate
 /yakuzaishi-kyujin/index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# 広告用LP（/lp/）
+/lp/*
+  Cache-Control: public, max-age=0, must-revalidate
+/lp/lp.css
+  Cache-Control: public, max-age=300
+/lp/svc.js
+  Cache-Control: public, max-age=300
