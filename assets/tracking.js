@@ -16,10 +16,10 @@
     // 広告用LP（/lp/<slug>/）ごとのコンバージョンラベル。<body data-lp="slug"> のページでは、
     // 広告主ラベルの代わりにこちらを送る（どのLP経由のクリックかをGoogle広告上で分けるため）
     lpLabels: {
-      kyujitsu: "",      // LP_休み条件_ファルマ_click
-      mayoi: "",         // LP_迷い相談_ファルマ_click
-      shindan: "",       // LP_診断比較_click
-      hatarakikata: ""   // LP_働き方比較_click
+      kyujitsu: "tUe9CMjV8NQdEL6e9sxD",      // LP_休み条件_ファルマ_click
+      mayoi: "3exjCImP99QdEL6e9sxD",         // LP_迷い相談_ファルマ_click
+      shindan: "JkPwCMvV8NQdEL6e9sxD",       // LP_診断比較_click
+      hatarakikata: "8CFfCIyP99QdEL6e9sxD"   // LP_働き方比較_click
     }
   };
   var LP = (document.body && document.body.getAttribute("data-lp")) || "";
