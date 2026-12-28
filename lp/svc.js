@@ -32,9 +32,10 @@ const SVC = [
     w:{正社員:3,パート:1,派遣:1,年収:3,休み:3,通勤:1,病院:1,迷い:1,急ぎ:1} }
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VOICE={"farma": ["面接に同行してくれて心強かった", "こんなことまで聞いていいのかな、と思う質問にも丁寧に答えてもらえたそうです。", "40代女性、公式サイトの口コミより"], "mediwel": ["キャリアの相談に、2時間も付き合ってくれた", "適性と希望を整理してから、面接先を決められたそうです。", "30代男性・北海道、公式サイトの声より"], "labo": ["50歳を過ぎて心配だったけれど、転職してよかった", "", "50代女性・病院パート、公式サイトの声より"], "mc": ["面接の段取りも履歴書も任せられて、助かった", "", "口コミサイト「みん評」より"], "pc": ["やりがいのことまで聞いてくれて、働く姿が想像できた", "", "転職体験記事（method-innovation.co.jp）より"]};
 function card(s, rank, reason){
-  return `<article class="svc"><div class="svc-h"><span class="rk">${rank}</span><div><b>${esc(s.name)}</b><small>${esc(s.tag)}</small></div></div>
-  ${reason?`<p class="why"><span class="mk">${esc(reason)}</span></p>`:''}
-  <dl><dt>働き方</dt><dd>${s.types.join('・')}</dd><dt>特徴</dt><dd>${esc(s.point)}</dd><dt>先に確認</dt><dd>${esc(s.check)}</dd></dl>
-  <div class="cta"><a href="${s.url}" rel="sponsored nofollow noopener" target="_blank" data-cta="${(document.body.dataset.lp||"lp")}_${s.id}_${rank}">${esc(s.name)}に無料で相談する</a></div></article>`;
+  return `<article class="svc"><div class="svc-h"><i>${rank}</i><div><b>${esc(s.name)}</b><small>${esc(s.tag)}</small></div></div>
+  ${reason?`<p class="why">${esc(reason)}。</p>`:''}
+  <dl><div><dt>働き方</dt><dd>${s.types.join('、')}</dd></div><div><dt>職場</dt><dd>${s.places.join('、')}</dd></div><div><dt>できること</dt><dd class="r">${esc(s.point)}</dd></div></dl>${VOICE[s.id]?`<ul class="vl" style="margin:18px 0 20px"><li><b>${esc(VOICE[s.id][0])}</b><small>${esc(VOICE[s.id][2])}</small></li></ul>`:''}
+  <a class="btn${rank===1?'':' o'}" href="${s.url}" rel="sponsored nofollow noopener" target="_blank" data-cta="${(document.body.dataset.lp||"lp")}_${s.id}_${rank}">${esc(s.name)}に無料で相談する</a></article>`;
 }
