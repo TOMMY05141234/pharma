@@ -13,7 +13,7 @@
   "/lp/kit.css",
   "/assets/media.css"
  ],
- "head": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-5M4MMZRL4E\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-5M4MMZRL4E');gtag('config','AW-18146496318');</script><script src=\"/tracking.js\" defer></script>",
+ "head": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-5M4MMZRL4E\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-5M4MMZRL4E',{genre:'薬剤師',page_type:'__PT__'});gtag('config','AW-18146496318');</script><script src=\"/tracking.js\" defer></script>",
  "about": "薬剤師の年収、働き方、転職先の違いを、公的な統計をもとにまとめる日本語のメディア。",
  "cats": [
   {

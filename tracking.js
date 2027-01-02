@@ -47,6 +47,7 @@
 
       // GA4 側でも、どのCTAが押されたか分かるように記録
       gtagSafe('event', 'affiliate_click', {
+        genre: '薬剤師',
         cta_position: position,
         link_url: link.href,
         advertiser: link.href.indexOf('accesstrade') !== -1 ? 'pharmacareer' : 'pharmastaff'
