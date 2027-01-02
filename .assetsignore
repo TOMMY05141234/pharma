@@ -11,3 +11,5 @@ wrangler.jsonc
 .wrangler/**
 .DS_Store
 lp/_src/
+_media
+_media/**

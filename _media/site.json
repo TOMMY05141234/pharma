@@ -1,0 +1,86 @@
+{
+ "base": "https://pharma.mikeikendojo.com",
+ "home": "/",
+ "home_page": "index.html",
+ "name": "薬剤師キャリア相談室",
+ "tag": "働き方の読みもの",
+ "sep": "｜",
+ "lang": "ja",
+ "dir": "articles",
+ "src": "articles",
+ "list_page": "articles/index.html",
+ "css": [
+  "/lp/kit.css",
+  "/assets/media.css"
+ ],
+ "head": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-5M4MMZRL4E\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-5M4MMZRL4E');gtag('config','AW-18146496318');</script><script src=\"/tracking.js\" defer></script>",
+ "about": "薬剤師の年収、働き方、転職先の違いを、公的な統計をもとにまとめる日本語のメディア。",
+ "cats": [
+  {
+   "id": "money",
+   "nav": "年収",
+   "title": "数字で見る年収",
+   "lead": "公的な調査の数字から、職場ごとの差を読み解きます。"
+  },
+  {
+   "id": "place",
+   "nav": "職場の違い",
+   "title": "職場の違い",
+   "lead": "薬局、病院、ドラッグストア、企業。仕事と条件の差を比べます。"
+  },
+  {
+   "id": "case",
+   "nav": "状況べつ",
+   "title": "状況べつの転職",
+   "lead": "ブランク、管理薬剤師、派遣。いまの状況から読めます。"
+  },
+  {
+   "id": "rule",
+   "nav": "制度と改定",
+   "title": "制度と報酬改定",
+   "lead": "調剤報酬や制度の変更が、働き方にどう響くかを追います。"
+  }
+ ],
+ "offers": {
+  "pharmastaff": {
+   "ad": true,
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BAFPF+711DIA+276A+5ZU2A",
+   "attr": "target=\"_blank\" rel=\"nofollow sponsored noopener\"",
+   "pixel": "<img class=\"px\" src=\"https://www15.a8.net/0.gif?a8mat=4BAFPF+711DIA+276A+5ZU2A\" width=\"1\" height=\"1\" alt=\"\">"
+  }
+ },
+ "footer_nav": [
+  [
+   "/",
+   "5社の比較"
+  ],
+  [
+   "/compare/",
+   "条件から探す"
+  ],
+  [
+   "/yakuzaishi-kyujin/",
+   "求人の例"
+  ],
+  [
+   "/articles/",
+   "記事一覧"
+  ]
+ ],
+ "writer": "運営：薬剤師キャリア相談室（薬キャリマン編集部）",
+ "ad_note": "このサイトは広告を含み、申し込みに応じて報酬を受け取る場合があります。料金や条件は変わるので、申し込む前に公式サイトで確かめてください。",
+ "credit": "イラスト：ソコスト",
+ "ng_words": [
+  "近年注目",
+  "お悩みではありませんか",
+  "圧倒的",
+  "課題解決",
+  "このように",
+  "することが可能です",
+  "必ず当たる",
+  "絶対に当たる"
+ ],
+ "pages": [
+  "/"
+ ]
+}

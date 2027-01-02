@@ -61,3 +61,7 @@
   Cache-Control: public, max-age=300
 /lp/svc.js
   Cache-Control: public, max-age=300
+
+# 記事の原稿。検索に出さない
+/_media/*
+  X-Robots-Tag: noindex
